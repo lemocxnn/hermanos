@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>lemocxn • Limitlerin Ötesinde</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+  <style>
+    body { background: #0a0a0a; overflow-x: hidden; }
+    .stars { position: fixed; top: 0; left: 0; width: 100%; height: 100%; z-index: -1; }
+    .hero-text {
+      font-size: 6.8rem;
+      line-height: 1.05;
+      text-shadow: 0 0 60px #67e8f9, 0 0 110px #3b82f6, 0 0 160px #c026d3;
+    }
+    .navbar {
+      background: linear-gradient(90deg, rgba(30, 30, 50, 0.95), rgba(20, 20, 40, 0.95));
+      backdrop-filter: blur(16px);
+      border: 1px solid rgba(168, 85, 247, 0.3);
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.6);
+    }
+    #music-container {
+      position: fixed;
+      top: 20px;
+      left: 20px;
+      z-index: 1000;
+    }
+    #music-toggle {
+      cursor: pointer;
+      color: #ffffff;
+      filter: drop-shadow(0 0 8px rgba(168, 85, 247, 0.8));
+      transition: all 0.3s ease;
+    }
+    #music-toggle:hover {
+      filter: drop-shadow(0 0 15px rgba(168, 85, 247, 1));
+      transform: scale(1.1);
+    }
+    #volume-control {
+      display: none;
+      background: rgba(20, 20, 20, 0.9);
+      backdrop-filter: blur(10px);
+      padding: 15px;
+      border-radius: 15px;
+      border: 1px solid rgba(168, 85, 247, 0.4);
+      margin-top: 10px;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.5);
+    }
+  </style>
+</head>
+<body class="text-white">
+
+  <div id="music-container">
+    <div id="music-toggle">
+      <i class="fas fa-volume-up text-2xl"></i>
+    </div>
+    <div id="volume-control">
+      <p class="text-xs font-bold mb-2 text-purple-400">SES DÜZEYİ</p>
+      <input type="range" id="volume-slider" min="0" max="1" step="0.01" value="0.5" class="w-32 accent-purple-500 cursor-pointer">
+    </div>
+    <audio id="bg-music" loop>
+      <source src="ERAY067 & MANSUR - NAFİLE.mp3" type="audio/mpeg">
+    </audio>
+  </div>
+
+  <div id="intro" class="fixed inset-0 bg-black flex items-center justify-center z-[100]">
+    <h1 id="intro-text" class="text-7xl font-bold text-white"></h1>
+  </div>
+
+  <canvas id="stars" class="stars"></canvas>
+
+  <nav class="fixed top-4 left-1/2 -translate-x-1/2 w-full max-w-6xl z-50 navbar rounded-[30px] px-8 py-4 shadow-2xl">
+    <div class="flex items-center justify-between">
+      <div class="text-2xl font-bold tracking-tighter text-purple-400">lemocxn</div>
+      <div class="flex items-center gap-8 text-sm font-medium">
+        <a href="#home" id="nav-home" class="hover:text-purple-400 transition">ANA SAYFA</a>
+        <a href="#katalog" id="nav-catalog" class="hover:text-purple-400 transition">KATALOG</a>
+        <a href="#ekip" id="nav-team" class="hover:text-purple-400 transition">EKİP</a>
+        <div class="relative">
+          <button onclick="toggleLangMenu()" class="flex items-center gap-2 bg-zinc-900 hover:bg-zinc-800 px-5 py-2.5 rounded-2xl transition text-sm border border-purple-500/30">
+            <span id="current-lang-flag">🇹🇷</span> <span id="current-lang">Türkçe</span>
+          </button>
+          <div id="lang-menu" class="hidden absolute right-0 bg-zinc-900 border border-purple-500/50 rounded-2xl mt-2 py-3 w-48 shadow-2xl z-50">
+            <a href="#" onclick="changeLanguage('tr')" class="block px-6 py-2 hover:bg-purple-500/20">🇹🇷 Türkçe</a>
+            <a href="#" onclick="changeLanguage('en')" class="block px-6 py-2 hover:bg-purple-500/20">🇬🇧 English</a>
+          </div>
+        </div>
+        <button onclick="window.open('https://discord.gg/XtaDp5EZnU', '_blank')" 
+                class="bg-gradient-to-r from-purple-600 to-violet-600 hover:from-purple-500 hover:to-violet-500 px-6 py-3 rounded-full flex items-center gap-2 transition">
+          <i class="fab fa-discord"></i> DISCORD
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <section id="home" class="min-h-screen flex items-center pt-32">
+    <div class="max-w-4xl mx-auto px-12">
+      <h1 id="hero-title" class="hero-text font-bold tracking-tighter text-white">LİMİT<br>LERİN<br><span class="text-cyan-400">ÖTESİNDE</span></h1>
+      <p id="hero-desc" class="mt-10 text-xl text-gray-300 max-w-xl">Görünmezin mimarları. Yaratıcı süreçleri ve oyun altyapılarını ödün vermeden optimize ediyoruz.</p>
+      <button onclick="document.getElementById('katalog').scrollIntoView({behavior:'smooth'})" id="hero-btn"
+              class="mt-12 bg-gradient-to-r from-purple-600 to-cyan-500 px-10 py-5 rounded-full text-lg font-medium hover:scale-105 transition">KATALOGU İNCELE</button>
+    </div>
+  </section>
+
+  <section id="katalog" class="py-24 relative">
+    <div class="max-w-7xl mx-auto px-6">
+      <div class="text-center mb-16">
+        <h2 id="catalog-title" class="text-6xl font-bold tracking-tighter text-cyan-400">KATALOGLAR</h2>
+        <p id="catalog-desc" class="text-gray-400 mt-4 text-lg">Temel optimizasyon katmanlarımızı, scriptlerimizi ve yardımcı araçlarımızı keşfedin.</p>
+      </div>
+      <div class="flex justify-center gap-3 mb-12 flex-wrap" id="filter-buttons"></div>
+      <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-8" id="product-grid"></div>
+    </div>
+  </section>
+
+  <section id="ekip" class="py-24">
+    <div class="max-w-7xl mx-auto px-6 text-center">
+      <h2 id="team-title" class="text-5xl font-bold mb-12">EKİP</h2>
+      <div class="grid md:grid-cols-3 gap-8 max-w-6xl mx-auto">
+        <div class="bg-zinc-950 border border-purple-500/40 rounded-3xl p-10 hover:border-purple-400 transition group shadow-2xl">
+          <h3 class="text-3xl font-bold">BARAN</h3>
+          <p id="role-baran" class="text-purple-400 text-lg font-medium mt-2">[lemocxn] • OWNER</p>
+          <p id="desc-baran" class="text-gray-400 mt-4 text-sm">lemocxn projesinin kurucusu ve lideri.</p>
+        </div>
+        <div class="bg-zinc-950 border border-cyan-500/40 rounded-3xl p-10 hover:border-cyan-400 transition group shadow-2xl">
+          <h3 class="text-3xl font-bold">UMUT</h3>
+          <p id="role-umut" class="text-cyan-400 text-lg font-medium mt-2">[sidikli] • MANAGER</p>
+          <p id="desc-umut" class="text-gray-400 mt-4 text-sm">Sistem yönetimi ve operasyonel süreçlerden sorumlu yönetici.</p>
+        </div>
+        <div class="bg-zinc-950 border border-violet-500/40 rounded-3xl p-10 hover:border-violet-400 transition group shadow-2xl">
+          <h3 class="text-3xl font-bold">MELİH</h3>
+          <p id="role-melih" class="text-violet-400 text-lg font-medium mt-2">[melih_dante] • ADMIN</p>
+          <p id="desc-melih" class="text-gray-400 mt-4 text-sm">Topluluk yönetimi ve destek süreçlerinden sorumlu yönetici.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <script>
+    const musicBtn = document.getElementById('music-toggle');
+    const volumeControl = document.getElementById('volume-control');
+    const bgMusic = document.getElementById('bg-music');
+    const volumeSlider = document.getElementById('volume-slider');
+    let isPlaying = false;
+
+    musicBtn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      volumeControl.style.display = volumeControl.style.display === 'block' ? 'none' : 'block';
+      if(!isPlaying) {
+        bgMusic.play();
+        isPlaying = true;
+      }
+    });
+
+    volumeSlider.addEventListener('input', (e) => {
+      bgMusic.volume = e.target.value;
+    });
+
+    document.addEventListener('click', (e) => {
+      if (!document.getElementById('music-container').contains(e.target)) {
+        volumeControl.style.display = 'none';
+      }
+    });
+
+    const translations = {
+      tr: {
+        heroTitle: "LİMİT<br>LERİN<br><span class='text-cyan-400'>ÖTESİNDE</span>",
+        heroDesc: "Görünmezin mimarları. Yaratıcı süreçleri ve oyun altyapılarını ödün vermeden optimize ediyoruz.",
+        heroBtn: "KATALOGU İNCELE",
+        navHome: "ANA SAYFA",
+        navCatalog: "KATALOG",
+        navTeam: "EKİP",
+        teamTitle: "EKİP",
+        roleBaran: "[lemocxn] • OWNER",
+        descBaran: "lemocxn projesinin kurucusu ve lideri.",
+        roleUmut: "[sidikli] • YÖNETİCİ",
+        descUmut: "Sistem yönetimi ve operasyonel süreçlerden sorumlu yönetici.",
+        roleMelih: "[melih_dante] • ADMİN",
+        descMelih: "Topluluk yönetimi ve destek süreçlerinden sorumlu yönetici.",
+        catalogTitle: "KATALOGLAR",
+        catalogDesc: "Temel optimizasyon katmanlarımızı, scriptlerimizi ve yardımcı araçlarımızı keşfedin.",
+        filters: ["TÜMÜ", "YAZILIM", "PAZAR", "KOLEKSİYON"],
+        products: [
+          { title: "HERMANOS V1", cat: "PAZAR", desc: "Tam teşhisli ve optimize ayar paketi." },
+          { title: "HERMANOS V2", cat: "PAZAR", desc: "Daha derin kernel seviyesinde optimizasyon." },
+          { title: "FIVEM TWEAK", cat: "YAZILIM", desc: "Tüm sunucularda FPS ve isabet artışı." },
+          { title: "LEMOCXN SETTINGS", cat: "KOLEKSİYON", desc: "Silah dövüşlerinde tam hakimiyet için agresif config." }
+        ]
+      },
+      en: {
+        heroTitle: "BEYOND<br>THE<br><span class='text-cyan-400'>LIMITS</span>",
+        heroDesc: "Architects of the invisible. We optimize creative processes and game infrastructures without compromise.",
+        heroBtn: "BROWSE CATALOG",
+        navHome: "HOME",
+        navCatalog: "CATALOG",
+        navTeam: "TEAM",
+        teamTitle: "TEAM",
+        roleBaran: "[lemocxn] • OWNER",
+        descBaran: "Founder and leader of the lemocxn project.",
+        roleUmut: "[sidikli] • MANAGER",
+        descUmut: "Manager responsible for system management and operational processes.",
+        roleMelih: "[melih_dante] • ADMIN",
+        descMelih: "Administrator responsible for community management and support processes.",
+        catalogTitle: "THE CATALOG",
+        catalogDesc: "Discover our core optimization layers, scripts and assistive tools.",
+        filters: ["ALL", "SOFTWARE", "MARKET", "COLLECTION"],
+        products: [
+          { title: "HERMANOS V1", cat: "MARKET", desc: "Complete diagnostic and optimized settings package." },
+          { title: "HERMANOS V2", cat: "MARKET", desc: "Deeper kernel level optimization." },
+          { title: "FIVEM TWEAK", cat: "SOFTWARE", desc: "FPS and accuracy boost on all servers." },
+          { title: "LEMOCXN SETTINGS", cat: "COLLECTION", desc: "Aggressive config for full dominance in gunfights." }
+        ]
+      }
+    };
+
+    let currentLang = 'tr';
+    let currentCategory = ''; // Aktif kategoriyi takip etmek için
+
+    function changeLanguage(lang) {
+      currentLang = lang;
+      const t = translations[lang];
+      document.getElementById('hero-title').innerHTML = t.heroTitle;
+      document.getElementById('hero-desc').textContent = t.heroDesc;
+      document.getElementById('hero-btn').textContent = t.heroBtn;
+      document.getElementById('nav-home').textContent = t.navHome;
+      document.getElementById('nav-catalog').textContent = t.navCatalog;
+      document.getElementById('nav-team').textContent = t.navTeam;
+      document.getElementById('team-title').textContent = t.teamTitle;
+      document.getElementById('role-baran').textContent = t.roleBaran;
+      document.getElementById('desc-baran').textContent = t.descBaran;
+      document.getElementById('role-umut').textContent = t.roleUmut;
+      document.getElementById('desc-umut').textContent = t.descUmut;
+      document.getElementById('role-melih').textContent = t.roleMelih;
+      document.getElementById('desc-melih').textContent = t.descMelih;
+      document.getElementById('catalog-title').textContent = t.catalogTitle;
+      document.getElementById('catalog-desc').textContent = t.catalogDesc;
+      document.getElementById('current-lang').textContent = lang === 'tr' ? 'Türkçe' : 'English';
+      document.getElementById('current-lang-flag').textContent = lang === 'tr' ? '🇹🇷' : '🇬🇧';
+      document.getElementById('lang-menu').classList.add('hidden');
+      
+      // Dil değiştiğinde kategoriyi sıfırla ve butonları yeniden oluştur
+      currentCategory = translations[currentLang].filters[0];
+      renderFilters();
+    }
+
+    function toggleLangMenu() { document.getElementById('lang-menu').classList.toggle('hidden'); }
+
+    function renderProducts(filtered) {
+      const grid = document.getElementById('product-grid');
+      grid.innerHTML = '';
+      filtered.forEach(p => {
+        const div = document.createElement('div');
+        div.className = "bg-zinc-950/80 border border-purple-500/30 rounded-3xl p-8 hover:border-purple-400 transition group backdrop-blur-sm";
+        div.innerHTML = `<div class="text-xs uppercase tracking-widest mb-2">${p.cat}</div><h3 class="text-2xl font-bold">${p.title}</h3><p class="text-gray-400 mt-3 text-sm">${p.desc}</p><button onclick="window.open('https://discord.gg/XtaDp5EZnU', '_blank')" class="mt-8 w-full bg-white text-black py-3 rounded-2xl font-medium group-hover:bg-purple-400 transition">VARLIĞI EDİN →</button>`;
+        grid.appendChild(div);
+      });
+    }
+
+    // Filtreleme fonksiyonu güncellendi
+    function filterCategory(cat) {
+      currentCategory = cat;
+      const t = translations[currentLang];
+      renderProducts(cat === t.filters[0] ? t.products : t.products.filter(p => p.cat === cat));
+      renderFilters(); // Beyazlığı güncellemek için filtreleri yeniden çiz
+    }
+
+    // Buton oluşturma mantığı aktif kategoriye göre güncellendi
+    function renderFilters() {
+      const t = translations[currentLang];
+      if (!currentCategory) currentCategory = t.filters[0];
+      
+      const container = document.getElementById('filter-buttons');
+      container.innerHTML = t.filters.map((f) => {
+        const isActive = f === currentCategory;
+        const activeClass = "bg-white text-black px-6 py-2 rounded-full font-medium transition m-1";
+        const inactiveClass = "px-6 py-2 rounded-full border border-purple-500/50 hover:border-purple-400 font-medium transition m-1";
+        
+        return `<button onclick="filterCategory('${f}')" class="${isActive ? activeClass : inactiveClass}">${f}</button>`;
+      }).join('');
+    }
+
+    const canvas = document.getElementById('stars');
+    const ctx = canvas.getContext('2d');
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+    let stars = [], mouseParticles = [];
+
+    for(let i = 0; i < 450; i++) stars.push({x: Math.random()*canvas.width, y: Math.random()*canvas.height, size: Math.random()*2.5, speed: Math.random()*0.6 + 0.2});
+
+    window.addEventListener('mousemove', (e) => {
+        for(let i = 0; i < 2; i++) mouseParticles.push({x: e.clientX, y: e.clientY, size: Math.random() * 3 + 1, speedX: (Math.random() - 0.5) * 2, speedY: (Math.random() - 0.5) * 2, opacity: 1});
+    });
+
+    function draw() {
+      ctx.fillStyle = "rgba(10,10,20,0.4)";
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+      ctx.fillStyle = "#e0e7ff";
+      stars.forEach(s => {
+        ctx.globalAlpha = Math.random()*0.9 + 0.5;
+        ctx.fillRect(s.x, s.y, s.size, s.size);
+        s.y += s.speed;
+        if(s.y > canvas.height) s.y = 0;
+      });
+      mouseParticles.forEach((p, index) => {
+          p.x += p.speedX; p.y += p.speedY; p.opacity -= 0.015;
+          if (p.opacity <= 0) mouseParticles.splice(index, 1);
+          else { ctx.globalAlpha = p.opacity; ctx.fillStyle = "#ffffff"; ctx.beginPath(); ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2); ctx.fill(); }
+      });
+      ctx.globalAlpha = 1.0;
+      requestAnimationFrame(draw);
+    }
+    draw();
+
+    window.onload = () => {
+      const intro = document.getElementById('intro'), text = document.getElementById('intro-text');
+      setTimeout(() => { text.textContent = "MERHABA"; }, 400);
+      setTimeout(() => {
+        text.style.transition = "opacity 1.5s"; text.style.opacity = "0";
+        setTimeout(() => {
+          text.textContent = "HELLO."; text.style.opacity = "1";
+          setTimeout(() => intro.style.opacity = "0", 900);
+          setTimeout(() => intro.style.display = "none", 2200);
+        }, 800);
+      }, 1600);
+      
+      currentCategory = translations[currentLang].filters[0];
+      renderFilters();
+      filterCategory(currentCategory);
+    };
+
+    window.addEventListener('resize', () => { canvas.width = window.innerWidth; canvas.height = window.innerHeight; });
+  </script>
+</body>
+</html>
